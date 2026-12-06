@@ -81,14 +81,6 @@ export function ClassroomStar({ className }: { className?: string }) {
   );
 }
 
-export function Felix() {
-  return (
-    <div className={styles.cat} aria-hidden="true">
-      <div className={styles.catFrames} />
-    </div>
-  );
-}
-
 export function CallIcon({
   type,
 }: {

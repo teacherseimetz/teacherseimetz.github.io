@@ -1,5 +1,5 @@
 import { Caveat } from "next/font/google";
-import { EnrollmentLink } from "./EnrollmentLink";
+import { ButtonLink } from "./ButtonLink";
 import { HandwrittenUnderline, TravelDoodle } from "./HeroDoodles";
 import styles from "./Hero.module.css";
 import { Logo } from "./Logo";
@@ -33,12 +33,9 @@ export function Hero() {
             </span>
           </span>
         </h1>
-        <div className={styles.links}>
-          <EnrollmentLink inverse />
-          <a href="#aulas" className={styles.explore}>
-            Conheça as opções de aulas <span aria-hidden="true">↓</span>
-          </a>
-        </div>
+        <ButtonLink href="#aulas" className={styles.cta} inverse>
+          Quero ter aulas
+        </ButtonLink>
         <div className={styles.secondaryLinks}>
           <a href="#eventos">Eventos presenciais</a>
         </div>

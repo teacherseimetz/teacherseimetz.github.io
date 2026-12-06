@@ -417,44 +417,6 @@
   letter-spacing: 0.35em;
   animation: waiting 1800ms ease-in-out infinite;
 }
-.felixWalk {
-  position: absolute;
-  z-index: 3;
-  bottom: -1.75rem;
-  left: 0;
-  width: 44%;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-115%);
-}
-.felixWalk[data-active="true"] {
-  visibility: visible;
-  animation: catWalk 5200ms linear both;
-}
-.felixWalk > span {
-  position: absolute;
-  top: 16%;
-  right: 14%;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid rgb(35 62 63 / 10%);
-  border-radius: 0.5rem;
-  background: var(--color-lime);
-  color: var(--call-ink);
-  font-size: 0.625rem;
-  transform: rotate(-6deg);
-}
-.cat {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  filter: drop-shadow(0 3px 2px rgb(35 62 63 / 15%));
-}
-.catFrames {
-  position: absolute;
-  inset: 0;
-  background: url("/images/classroom/felix.webp") 0% 50% / 400% 100% no-repeat;
-  animation: catGait 720ms step-end infinite;
-}
 .stage[data-sharing="true"] .participantLabel {
   right: 0.5rem;
   bottom: 0.5rem;
@@ -769,11 +731,6 @@
 .call[data-playing="false"] *::after {
   animation-play-state: paused !important;
 }
-.felixWalk[data-active="true"][data-still="true"] {
-  animation: none;
-  opacity: 1;
-  transform: translateX(35%);
-}
 @keyframes audioPulse {
   from {
     transform: scaleY(0.6);
@@ -809,40 +766,6 @@
   }
   50% {
     opacity: 1;
-  }
-}
-@keyframes catWalk {
-  0% {
-    opacity: 0;
-    transform: translateX(-115%);
-  }
-  8% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(225%);
-  }
-}
-@keyframes catGait {
-  0%,
-  24.99% {
-    background-position: 0% 50%;
-  }
-  25%,
-  49.99% {
-    background-position: 33.333333% 50%;
-  }
-  50%,
-  74.99% {
-    background-position: 66.666667% 50%;
-  }
-  75%,
-  100% {
-    background-position: 100% 50%;
   }
 }
 @keyframes progress {
@@ -930,10 +853,6 @@
   }
   .youLabel {
     display: none;
-  }
-  .felixWalk {
-    bottom: -1.75rem;
-    width: 70%;
   }
   .waitingAvatar {
     width: 3.5rem;
@@ -1051,10 +970,6 @@
   .section *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .felixWalk[data-active="true"] {
-    opacity: 1;
-    transform: translateX(30%);
   }
   .feedbackNote[data-active="true"] {
     opacity: 1;

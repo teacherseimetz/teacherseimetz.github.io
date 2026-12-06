@@ -100,26 +100,9 @@
     planeBreeze 5200ms ease-in-out 3050ms infinite;
 }
 
-.links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-}
-
-.links > a:first-child {
+.cta {
   min-width: 15rem;
   font-size: 1.0625rem;
-}
-
-.explore {
-  font-size: 0.875rem;
-  text-underline-offset: 0.3em;
-  text-decoration: underline;
-}
-
-.explore span {
-  margin-left: 0.5rem;
 }
 
 .secondaryLinks {

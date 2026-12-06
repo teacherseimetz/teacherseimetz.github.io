@@ -5,7 +5,6 @@ import {
   CallIcon,
   ClassroomCharacter,
   ClassroomStar,
-  Felix,
   TeacherName,
 } from "./ClassroomIllustrations";
 import { Divider } from "./Divider";
@@ -96,30 +95,29 @@ const teacherStories: Record<
   Amanda: {
     dialogue: {
       2: {
-        teacher: "How was your evening?",
-        student: "Mostly cat videos!",
+        teacher: "How was your trip to Rome?",
+        student: "It was amazing!",
       },
       6: {
-        teacher: "Exactly! Felix approves.",
-        student: "I played with my cat!",
+        teacher: "That's right!",
+        student: "I visited the Colosseum!",
       },
     },
     personalMoment: {
-      title: "Participação especial",
-      label: "Felix!",
-      teacher: "And this is Felix…",
-      student: "Hi, Felix!",
-      caption:
-        "Às vezes, o Felix aparece na aula da Amanda para conferir se o inglês está em dia.",
+      title: "Uma viagem a Roma",
+      label: "Roma",
+      teacher: "What was your favorite part?",
+      student: "The Colosseum, for sure!",
+      caption: "Na aula da Amanda, uma viagem a Roma vira conversa em inglês.",
     },
     lesson: {
-      title: ["Life with", "a cat."],
-      prompt: "What did you do with your cat yesterday?",
+      title: ["A trip to", "Rome."],
+      prompt: "What did you visit in Rome?",
       sentenceStart: "I",
-      originalVerb: "play",
-      correctedVerb: "played",
-      sentenceEnd: "with my cat yesterday.",
-      feedback: "Uma história com pets, agora no passado.",
+      originalVerb: "visit",
+      correctedVerb: "visited",
+      sentenceEnd: "the Colosseum.",
+      feedback: "Para contar como foi a viagem, usamos o passado.",
     },
   },
   Roberto: {
@@ -189,7 +187,6 @@ export function ClassPreview() {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [revision, setRevision] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [stillScene, setStillScene] = useState(false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const sectionRef = useRef<HTMLElement>(null);
@@ -250,7 +247,6 @@ export function ClassPreview() {
   }, [playbackKey, running, scene.duration]);
 
   const goToScene = (index: number) => {
-    setStillScene(!playing);
     setSceneIndex(index);
     setRevision((current) => current + 1);
   };
@@ -447,17 +443,6 @@ export function ClassPreview() {
                       </span>
                     ))}
                   </div>
-                  {teacher === "Amanda" && (
-                    <div
-                      className={styles.felixWalk}
-                      data-active={sceneIndex === 3}
-                      data-still={stillScene && !playing}
-                      aria-hidden={sceneIndex !== 3}
-                    >
-                      <Felix />
-                      <span>Felix</span>
-                    </div>
-                  )}
                   <div className={styles.participantLabel}>
                     <span>
                       {teacher}{" "}
@@ -570,10 +555,7 @@ export function ClassPreview() {
           <div className={styles.playbackControls}>
             <button
               type="button"
-              onClick={() => {
-                setStillScene(false);
-                setPlaying(!playing);
-              }}
+              onClick={() => setPlaying(!playing)}
               aria-label={playing ? "Pausar animação" : "Reproduzir animação"}
             >
               <CallIcon type={playing ? "pause" : "play"} />
